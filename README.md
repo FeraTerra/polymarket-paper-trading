@@ -38,24 +38,24 @@ python run_paper_backtest.py
 
 ## Live Polymarket Paper Trading with Official `py-clob-client`
 
-Want to paper-trade **live** Polymarket WebSocket books with your existing `py-clob-client` bot without risking USDC? Start the local Shadow-CLOB proxy on your machine (`127.0.0.1:8787`):
+Want to paper-trade **live** Polymarket WebSocket books with your existing `py-clob-client` bot without risking USDC? Start the local Shadow-CLOB proxy on your machine (`127.0.0.1:8085`):
 
 ```bash
-feraterra up --venue polymarket --token-id <POLYMARKET_CLOB_TOKEN_ID> --symbol FED-YES
+feraterra up --venue polymarket --auto-top-markets 1
 ```
 
-Then point `py-clob-client` at `http://127.0.0.1:8787`:
+Then point `py-clob-client` at `http://127.0.0.1:8085`:
 
 ```python
 from py_clob_client.client import ClobClient
 
 client = ClobClient(
-    host="http://127.0.0.1:8787",  # Local Fera Terra C++23 Shadow-CLOB shim
+    host="http://127.0.0.1:8085",  # Local Fera Terra C++23 Shadow-CLOB shim
     chain_id=137,
 )
 ```
 
-All market data comes directly from Polymarket to your own IP, while order placement, queue tracking, and fills execute locally in C++23 with live visual diagnostics on `http://127.0.0.1:8789`.
+All market data comes directly from Polymarket to your own IP, while order placement, queue tracking, and fills execute locally in C++23 with live visual diagnostics on `http://127.0.0.1:8090`.
 
 ---
 
