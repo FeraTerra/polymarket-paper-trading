@@ -3,6 +3,7 @@
 [![Polymarket L3 FIFO Backtest CI](https://github.com/FeraTerra/polymarket-paper-trading/actions/workflows/ci.yml/badge.svg)](https://github.com/FeraTerra/polymarket-paper-trading/actions/workflows/ci.yml)
 [![PyPI - feraterra](https://img.shields.io/pypi/v/feraterra.svg)](https://pypi.org/project/feraterra/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FeraTerra/polymarket-paper-trading/blob/main/polymarket_fifo_backtest.ipynb)
 
 Minimal, reproducible Python starter for **Polymarket paper trading** and **deterministic L3 FIFO order-book backtesting** powered by [`feraterra`](https://pypi.org/project/feraterra/) ([feraterra.app](https://feraterra.app)).
 
