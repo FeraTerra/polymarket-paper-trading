@@ -1,0 +1,43 @@
+name: Polymarket L3 FIFO Backtest CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  polymarket-fifo-gate:
+    name: Polymarket Shadow-CLOB (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    env:
+      FERATERRA_LICENSE_KEY: ${{ secrets.FERATERRA_LICENSE_KEY }}
+      FERATERRA_BILLING_URL: https://feraterra.app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Fera Terra & Run Preflight Doctor
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip -r requirements.txt
+          feraterra doctor
+
+      - name: Replay Polymarket FED-CUT-YES Trace & CI Gate
+        shell: bash
+        run: |
+          python run_paper_backtest.py
+          feraterra ci-gate \
+            --pack polymarket_news_shock \
+            --bot bots/polymarket_mm_bot.py \
+            --cancel-latency-ms 140 \
+            --min-fifo-pnl -500.0 \
+            --max-cancel-snipes 25 \
+            --html-out feraterra-ci-report.html
