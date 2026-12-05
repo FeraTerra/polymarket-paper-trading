@@ -24,8 +24,9 @@ git clone https://github.com/FeraTerra/polymarket-paper-trading.git
 cd polymarket-paper-trading
 pip install -r requirements.txt
 
-# Verify local C++23 matching engine & compare 20ms vs 140ms cancel latency:
+# Verify local C++23 matching engine & run built-in News Shock starter pack (free on Hobby):
 feraterra doctor
+feraterra benchmark --pack polymarket_news_shock --bot bots/polymarket_mm_bot.py --cancel-latency-ms 140
 python run_paper_backtest.py
 ```
 
@@ -60,11 +61,15 @@ All market data comes directly from Polymarket to your own IP, while order place
 
 ---
 
-## Record Your Own Polymarket Markets
+## Import Historical Tardis / CLOB Archives or Record Live Polymarket Markets
 
-Capture any live Polymarket token into a deterministic `.trace.jsonl` tape and replay it offline `100x` while tuning spread and skew logic:
+Convert historical Tardis / CLOB L2 snapshots or capture any live Polymarket token into a deterministic `.trace.jsonl` tape and replay it offline `100x` while tuning spread and skew logic:
 
 ```bash
+# Import historical L2 CSV / JSONL snapshots:
+feraterra import --input historical_fed_book.jsonl --out traces/fed_hist.trace.jsonl
+
+# Or record live directly from your IP:
 feraterra record --venue polymarket --token-id <TOKEN_ID> --duration-sec 300 --out traces/my_market.trace.jsonl
 feraterra replay --trace traces/my_market.trace.jsonl --bot bots/polymarket_mm_bot.py --cancel-latency-ms 120 --html-out report.html
 ```
