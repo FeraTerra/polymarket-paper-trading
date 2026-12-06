@@ -79,3 +79,22 @@ feraterra replay --trace traces/my_market.trace.jsonl --bot bots/polymarket_mm_b
 - [How to Paper-Trade & Backtest Polymarket Bots with Queue Priority](https://feraterra.app/guides/polymarket-paper-trading-backtest)
 - [Why Mid-Price Backtests Lie: L3 FIFO Queue Position & Markout Math](https://feraterra.app/guides/orderbook-queue-position-backtesting)
 - [Fera Terra Benchmarks & CI Gates](https://github.com/FeraTerra/feraterra-benchmarks)
+
+---
+
+## Audit Exported Polymarket Fills, Sweep Spreads & Guard Live Books (`v1.0.3+`)
+
+Drop a Polymarket CSV or `py-clob-client` `get_trades()` JSON export directly at **[https://feraterra.app/audit](https://feraterra.app/audit)** to measure maker/taker fee drag and 60-second stale-quote pick-offs, or run locally:
+
+```bash
+# 1. Audit a local Polymarket CSV or JSON trade export
+feraterra audit --fills-file polymarket_trades.csv
+
+# 2. Sweep passive maker half-spreads in C++23 L3 FIFO simulation
+feraterra optimize --pack polymarket_news_shock --spreads 1,2,4,8 --cancel-latency-ms 140
+
+# 3. Run a local 127.0.0.1:8087 live Polymarket order-book circuit breaker
+feraterra guard --venue polymarket --port 8087
+```
+
+Unlock 36-combo parameter sweeps, 7-day continuous live sessions, and `ci-gate` with the **$19 one-time 7-Day Pro Pass** (no auto-renewal) at **[https://feraterra.app/#pricing](https://feraterra.app/#pricing)**.
