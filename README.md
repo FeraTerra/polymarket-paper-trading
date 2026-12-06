@@ -66,6 +66,9 @@ All market data comes directly from Polymarket to your own IP, while order place
 Convert historical Tardis / CLOB L2 snapshots or capture any live Polymarket token into a deterministic `.trace.jsonl` tape and replay it offline `100x` while tuning spread and skew logic:
 
 ```bash
+# Fetch recent Polymarket CLOB 1m history directly (zero Tardis subscription required):
+feraterra fetch --venue polymarket --minutes 60 --out traces/pm_1h.trace.jsonl
+
 # Import historical L2 CSV / JSONL snapshots:
 feraterra import --input historical_fed_book.jsonl --out traces/fed_hist.trace.jsonl
 
@@ -82,7 +85,7 @@ feraterra replay --trace traces/my_market.trace.jsonl --bot bots/polymarket_mm_b
 
 ---
 
-## Audit Exported Polymarket Fills, Sweep Spreads & Guard Live Books (`v1.0.3+`)
+## Audit Exported Polymarket Fills, Sweep Spreads & Guard Live Books (`v1.0.5+`)
 
 Drop a Polymarket CSV or `py-clob-client` `get_trades()` JSON export directly at **[https://feraterra.app/audit](https://feraterra.app/audit)** to measure maker/taker fee drag and 60-second stale-quote pick-offs, or run locally:
 
