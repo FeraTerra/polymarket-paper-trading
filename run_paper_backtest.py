@@ -12,6 +12,10 @@ TRACE_PATH = ROOT / "traces" / "polymarket_fed_cut_shock.trace.jsonl"
 BOT_PATH = ROOT / "bots" / "polymarket_mm_bot.py"
 
 
+def _fmt_usd(val: float) -> str:
+    return f"-${abs(val):.2f}" if val < 0.0 else f"+${val:.2f}"
+
+
 def run_profile(label: str, order_ms: int, cancel_ms: int, slug: str) -> dict:
     json_out = ROOT / f"polymarket_{slug}_report.json"
     html_out = ROOT / f"polymarket_{slug}_report.html"
@@ -55,9 +59,9 @@ def main() -> None:
         fills_str = f"{row['real_fifo_fills']}/{row['naive_paper_fills']}"
         print(
             f"{row['_label']:<38} | "
-            f"${row['naive_paper_net_pnl_usd']:>9.2f} | "
-            f"${row['real_fifo_net_pnl_usd']:>10.2f} | "
-            f"${row['backtest_illusion_gap_usd']:>11.2f} | "
+            f"{_fmt_usd(row['naive_paper_net_pnl_usd']):>10} | "
+            f"{_fmt_usd(row['real_fifo_net_pnl_usd']):>11} | "
+            f"{_fmt_usd(row['backtest_illusion_gap_usd']):>12} | "
             f"{fills_str:>18} | "
             f"{row['cancel_lag_snipes']:>13}"
         )
