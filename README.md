@@ -85,11 +85,14 @@ feraterra replay --trace traces/my_market.trace.jsonl --bot bots/polymarket_mm_b
 
 ---
 
-## Two-Book `YES + NO < $1.00` Complement Arbitrage & Live `0x` Wallet Auto-Tuner (`v1.1.1+`)
+## Live CLOB Opportunity Scanner, Two-Book `YES + NO < $1.00` Arb & `0x` Auto-Tuner (`v1.2.0+`)
 
-Naive Polymarket arbitrage scripts assume both legs fill atomically whenever `ask_YES + ask_NO < $1.00`. Test synchronized two-book `YES + NO` L3 FIFO execution in your browser at **[https://feraterra.app/tools/arbitrage-legging-calculator](https://feraterra.app/tools/arbitrage-legging-calculator)** or audit any public Polymarket `0x` proxy wallet (zero CSV, zero keys) at **[https://feraterra.app/audit](https://feraterra.app/audit)**:
+Naive Polymarket arbitrage scripts assume both legs fill atomically whenever `ask_YES + ask_NO < $1.00` and ignore `$10` thin-leg mirages. Scan live equal-share binary & exhaustive `negRisk` slates at **[https://feraterra.app/tools/live-market-scanner](https://feraterra.app/tools/live-market-scanner)**, simulate synchronized two-book `YES + NO` L3 FIFO execution at **[https://feraterra.app/tools/arbitrage-legging-calculator](https://feraterra.app/tools/arbitrage-legging-calculator)**, or audit any public Polymarket `0x` proxy wallet at **[https://feraterra.app/audit](https://feraterra.app/audit)**:
 
 ```bash
+# 0. Scan live Polymarket binary & exhaustive negRisk slates with equal-share CLOB bundle book-walk
+feraterra scan --venue polymarket --clip-usd 500
+
 # 1. Compare 2ms vs. 35ms two-book YES+NO complement arbitrage in C++23 (or add --live to pull real CLOB books)
 python run_complement_arb_benchmark.py
 feraterra arb-sim --scenario polymarket_complement_arb --live --order-latency-ms 35
