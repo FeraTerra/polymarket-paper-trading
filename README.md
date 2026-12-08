@@ -107,4 +107,4 @@ feraterra tune 0xYourPolymarketAddress --venue polymarket
 feraterra guard --venue polymarket --port 8087
 ```
 
-Unlock 2,000-fill wallet audits, 24h market sweeps, 7-day continuous live sessions, and `ci-gate` with the **$19 one-time 7-Day Pro Pass** (no auto-renewal) at **[https://feraterra.app/#pricing](https://feraterra.app/#pricing)**.
+Unlock C++23 wallet auto-tuning (`feraterra tune`), full 170+ market L2 radar (`feraterra scan --top 100 --watch`), 2,000-fill wallet audits, 24h market sweeps, 7-day continuous live sessions, and `ci-gate` with the **$9 one-time 7-Day Pro Pass** (no auto-renewal) at **[https://feraterra.app/#pricing](https://feraterra.app/#pricing)**.
