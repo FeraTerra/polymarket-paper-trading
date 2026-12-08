@@ -85,19 +85,23 @@ feraterra replay --trace traces/my_market.trace.jsonl --bot bots/polymarket_mm_b
 
 ---
 
-## Audit Exported Polymarket Fills, Sweep Spreads & Guard Live Books (`v1.0.5+`)
+## Two-Book `YES + NO < $1.00` Complement Arbitrage & Live `0x` Wallet Auto-Tuner (`v1.1.1+`)
 
-Drop a Polymarket CSV or `py-clob-client` `get_trades()` JSON export directly at **[https://feraterra.app/audit](https://feraterra.app/audit)** to measure maker/taker fee drag and 60-second stale-quote pick-offs, or run locally:
+Naive Polymarket arbitrage scripts assume both legs fill atomically whenever `ask_YES + ask_NO < $1.00`. Test synchronized two-book `YES + NO` L3 FIFO execution in your browser at **[https://feraterra.app/tools/arbitrage-legging-calculator](https://feraterra.app/tools/arbitrage-legging-calculator)** or audit any public Polymarket `0x` proxy wallet (zero CSV, zero keys) at **[https://feraterra.app/audit](https://feraterra.app/audit)**:
 
 ```bash
-# 1. Audit a local Polymarket CSV or JSON trade export
-feraterra audit --fills-file polymarket_trades.csv
+# 1. Compare 2ms vs. 35ms two-book YES+NO complement arbitrage in C++23 (or add --live to pull real CLOB books)
+python run_complement_arb_benchmark.py
+feraterra arb-sim --scenario polymarket_complement_arb --live --order-latency-ms 35
 
-# 2. Sweep passive maker half-spreads in C++23 L3 FIFO simulation
-feraterra optimize --pack polymarket_news_shock --spreads 1,2,4,8 --cancel-latency-ms 140
+# 2. Audit any live public Polymarket 0x wallet for fee drag, 60s pick-offs & empirical counterfactuals
+feraterra audit 0xYourPolymarketAddress --venue polymarket
 
-# 3. Run a local 127.0.0.1:8087 live Polymarket order-book circuit breaker
+# 3. Closed-loop C++23 Auto-Tuner: audit 0x wallet -> pull #1 bleeding CLOB tape -> sweep half-spreads
+feraterra tune 0xYourPolymarketAddress --venue polymarket
+
+# 4. Run a local 127.0.0.1:8087 live Polymarket order-book circuit breaker
 feraterra guard --venue polymarket --port 8087
 ```
 
-Unlock 36-combo parameter sweeps, 7-day continuous live sessions, and `ci-gate` with the **$19 one-time 7-Day Pro Pass** (no auto-renewal) at **[https://feraterra.app/#pricing](https://feraterra.app/#pricing)**.
+Unlock 2,000-fill wallet audits, 24h market sweeps, 7-day continuous live sessions, and `ci-gate` with the **$19 one-time 7-Day Pro Pass** (no auto-renewal) at **[https://feraterra.app/#pricing](https://feraterra.app/#pricing)**.

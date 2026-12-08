@@ -30,10 +30,11 @@ jobs:
           python -m pip install --upgrade pip -r requirements.txt
           feraterra doctor
 
-      - name: Replay Polymarket FED-CUT-YES Trace & CI Gate
+      - name: Replay Polymarket FED-CUT-YES Trace, Two-Book Arb Benchmark & CI Gate
         shell: bash
         run: |
           python run_paper_backtest.py
+          python run_complement_arb_benchmark.py
           feraterra ci-gate \
             --pack polymarket_news_shock \
             --bot bots/polymarket_mm_bot.py \
